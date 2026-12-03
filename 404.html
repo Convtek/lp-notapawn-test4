@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr" translate="no">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover : une fois installée, l'app occupe l'écran entier,
+         encoche comprise. Les retraits sûrs sont repris en CSS via
+         env(safe-area-inset-*). maximum-scale + user-scalable=no : le double
+         tap pour zoomer déplace l'échiquier au lieu de jouer le coup. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111827" />
+    <!-- iOS ignore le manifeste pour le mode plein écran : ces deux balises
+         sont ce qui retire les barres Safari sur un raccourci d'écran d'accueil. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- `default` et non `black-translucent` : ce dernier fait passer la page
+         SOUS la barre d'état, et il faudrait alors compenser à la main avec
+         env(safe-area-inset-top) sur chaque écran plein hauteur. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Not A Pawn!" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="/lp-notapawn-test4/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/lp-notapawn-test4/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/lp-notapawn-test4/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/lp-notapawn-test4/apple-touch-icon.png" />
+
+    <title>Not A Pawn! — Coach IA d'échecs conversationnel</title>
+    <!-- Plus d'« essai gratuit de 2 semaines » : il a été remplacé par un
+         niveau gratuit permanent. La promesse figurait encore ici alors que les
+         textes de l'application avaient été corrigés — ces balises-ci sont
+         écrites en dur et échappent donc à `PAGE_META` (App.tsx), qui ne touche
+         qu'au titre et à la description des routes une fois le JavaScript
+         exécuté. -->
+    <meta
+      name="description"
+      content="Apprends tes ouvertures mieux que n'importe où avec un coach IA conversationnel. Compte gratuit, sans carte bancaire, puis 2,99 € pour le pack fondateur garanti à vie."
+    />
+    <meta name="author" content="Not A Pawn!" />
+
+    <!-- Les robots sociaux (WhatsApp, Slack, X, Discord) n'exécutent PAS le
+         JavaScript : tout ce qui suit doit être écrit ici, en dur, et ne peut
+         pas être posé par une route. http://localhost:3020 est substitué par Vite
+         au build — absente à ce moment-là, ces URL sont fausses et l'aperçu
+         casse sans erreur nulle part. -->
+    <link rel="canonical" href="http://localhost:3020/" />
+    <meta
+      property="og:title"
+      content="Not A Pawn! — Coach IA d'échecs conversationnel"
+    />
+    <meta
+      property="og:description"
+      content="Retiens tes ouvertures naturellement grâce à un coach IA qui te fait travailler la position active. Compte gratuit, sans carte bancaire."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="http://localhost:3020/" />
+    <meta property="og:site_name" content="Not A Pawn!" />
+    <meta property="og:locale" content="fr_FR" />
+    <!-- L'icône carrée, faute de visuel dédié. `summary_large_image` était
+         déclaré SANS aucune image : tout lien partagé sortait nu. Le jour où un
+         visuel 1200×630 existe, le poser ici et repasser la carte en
+         `summary_large_image` — une image carrée y serait rognée. -->
+    <meta
+      property="og:image"
+      content="http://localhost:3020/icons/icon-512.png"
+    />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Not A Pawn! — Coach IA d'échecs conversationnel"
+    />
+    <meta
+      name="twitter:description"
+      content="Retiens tes ouvertures naturellement grâce à un coach IA qui te fait travailler la position active. Compte gratuit, sans carte bancaire."
+    />
+    <meta
+      name="twitter:image"
+      content="http://localhost:3020/icons/icon-512.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Chargée sans bloquer le premier rendu : `media="print"` sort la feuille
+         du chemin critique, sinon un aller-retour vers fonts.googleapis.com
+         retarde la première peinture, donc l'écran de démarrage lui-même.
+         La bascule vers `all` se fait dans src/index.tsx et PAS dans un
+         `onload=` sur cette balise : la CSP posée par helmet interdit les
+         gestionnaires inline (`script-src-attr 'none'`), le handler était
+         bloqué et la feuille restait en `print` — polices jamais appliquées. -->
+    <link
+      data-deferred-font
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script type="module" crossorigin src="/lp-notapawn-test4/assets/index-Jdu1FoPo.js"></script>
+    <link rel="modulepreload" crossorigin href="/lp-notapawn-test4/assets/jsx-runtime-DyZJNswf.js">
+    <link rel="modulepreload" crossorigin href="/lp-notapawn-test4/assets/Logo-BCWoHQU9.js">
+    <link rel="modulepreload" crossorigin href="/lp-notapawn-test4/assets/Header-CJFAbbRG.js">
+    <link rel="stylesheet" crossorigin href="/lp-notapawn-test4/assets/index-DT4iV1o2.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./jsx-runtime-DyZJNswf.js";var r=e(t());n();function i({onCredential:e,text:t=`continue_with`,fullWidth:n=!1,className:i,separator:a}){(0,r.useRef)(null);let[o,s]=(0,r.useState)(!1);return(0,r.useEffect)(()=>{},[t,n]),null}export{i as t};
